@@ -1,21 +1,21 @@
 # Stock Price Prediction with PyTorch — LSTM vs GRU
 
-This repository follows the **One-Month ML Learning & Project Plan (Stock Price Prediction with PyTorch)** supplied for this project.
+This repository follows the **One Month ML Learning & Project Plan (Stock Price Prediction with PyTorch)** supplied for this project by Microsoft Turkey AI Innovators Summer Internship Program.
 
 ## Objective
 
-The project demonstrates a complete machine-learning workflow:
+The project demonstrates a complete machine learning workflow:
 
 1. Load real historical stock data.
-2. Explore the closing-price series.
-4. Create sliding-window sequences.
+2. Explore the closing price series.
+4. Create sliding window sequences.
 5. Split the time series chronologically into training and test sets.
 6. Train an LSTM model.
 7. Train a GRU model using the same general hyperparameters.
 8. Evaluate both models on unseen test data.
-9. Compare MSE, RMSE, and training time.
+9. Compare MSE, RMSE and training time.
 10. Visualize actual vs predicted prices.
-11. Reflect on limitations and the difficulty of stock-price prediction.
+11. Reflect on limitations and the difficulty of stock price prediction.
 
 
 
@@ -23,16 +23,16 @@ The project demonstrates a complete machine-learning workflow:
 
 The final notebook deliberately follows the plan's simple project scope:
 
-- one stock
-- approximately 10 years of historical daily data
-- closing price as the single feature
-- 20-day lookback
-- next-day prediction
-- PyTorch LSTM and GRU
-- MSE and RMSE evaluation
-- training-time comparison
+  one stock
+  approximately 10 years of historical daily data
+  closing price as the single feature
+  20 day lookback
+  next day prediction
+  PyTorch LSTM and GRU
+  MSE and RMSE evaluation
+  training time comparison
 
-It does not expand the project into a multi-stock or multi-horizon application because those are outside the requirements of this project plan.
+It does not expand the project into a multi stock or multi horizon application because those are outside the requirements of this project plan.
 
 ## Data source
 
@@ -45,7 +45,7 @@ The project plan's conceptual/reference article is **Stock Price Prediction with
 ## Repository structure
 
 ```text
-stock-prediction/
+stock prediction/
 ├── stock_prediction_pytorch_complete.ipynb
 ├── README.md
 └── requirements.txt
@@ -56,19 +56,19 @@ stock-prediction/
 Python 3.10+ is recommended.
 
 ```bash
-pip install -r requirements.txt
+pip install  r requirements.txt
 ```
 
 Main libraries:
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- scikit-learn
-- PyTorch
-- yfinance
-- Jupyter
+  Python
+  Pandas
+  NumPy
+  Matplotlib
+  scikit learn
+  PyTorch
+  yfinance
+  Jupyter
 
 ## Run the project
 
@@ -87,20 +87,20 @@ The notebook requires internet access to download real historical data from Yaho
 
 The notebook downloads approximately 10 years of daily historical prices and extracts the `Close` series.
 
-EDA includes descriptive statistics, missing-value checking, and a closing-price line plot.
+EDA includes descriptive statistics, missing value checking and a closing price line plot.
 
 ### Train/test split
 
 The time series is divided chronologically:
 
-- first 80% → training
-- final 20% → test
+  first 80% → training
+  final 20% → test
 
 ### Scaling
 
-`MinMaxScaler` scales prices to `[-1, 1]`.
+`MinMaxScaler` scales prices to `[ 1, 1]`.
 
-The scaler is fitted **only on training data** and then applied to the test data, preventing future-test information from leaking into preprocessing.
+The scaler is fitted **only on training data** and then applied to the test data, preventing future test information from leaking into preprocessing.
 
 ### Sliding window
 
@@ -113,7 +113,7 @@ The default sequence length is 20 trading days:
 ### Models
 
 | Setting | Value |
-|---|---:|
+|   |   :|
 | Input features | 1 |
 | Hidden size | 32 |
 | Recurrent layers | 2 |
@@ -130,10 +130,10 @@ Both models use the same general settings for a fair comparison.
 
 The training loop performs:
 
-- forward pass
-- MSE loss calculation
-- `loss.backward()`
-- `optimizer.step()`
+  forward pass
+  MSE loss calculation
+  `loss.backward()`
+  `optimizer.step()`
 
 Training loss is recorded and plotted. Training time is measured for both models.
 
@@ -143,10 +143,10 @@ Both models generate predictions on unseen test data.
 
 Metrics:
 
-- MSE
-- RMSE
+  MSE
+  RMSE
 
-Predictions are inverse-transformed to the original price scale before final evaluation.
+Predictions are inverse transformed to the original price scale before final evaluation.
 
 ## Hyperparameter tuning
 
@@ -154,9 +154,9 @@ The project plan calls for moderate tuning if needed. The notebook includes a sm
 
 ## Overfitting and convergence
 
-The notebook plots training MSE and provides a basic diagnostic for overall decrease, possible plateau, and instability.
+The notebook plots training MSE and provides a basic diagnostic for overall decrease, possible plateau and instability.
 
-Because the core experiment does not use a separate validation set, training loss alone cannot prove or rule out test-set overfitting.
+Because the core experiment does not use a separate validation set, training loss alone cannot prove or rule out test set overfitting.
 
 ## Results
 
@@ -179,27 +179,21 @@ A lower historical test error does not establish that the model can reliably pre
 
 ## Limitations
 
-- Only the closing price is used.
-- Only one stock and one historical test period are evaluated.
-- The model does not use news, fundamentals, macroeconomic data, or other market variables.
-- Training loss is only a basic overfitting diagnostic.
-- Results are sensitive to the data period, hyperparameters, seed, software, and hardware.
-- Stock prices are affected by information that cannot be known when making a prediction.
-
-## Critical thinking
-
-Stock price prediction shows why ML metrics need careful interpretation. A model can produce a low historical error without providing dependable real-world forecasts.
-
-The project plan recommends critical thinking through **AI Snake Oil** by Arvind Narayanan and Sayash Kapoor. A relevant lesson is to avoid overstating what a predictive model can accomplish simply because it produces a metric or visualization.
+  Only the closing price is used.
+  Only one stock and one historical test period are evaluated.
+  The model does not use news, fundamentals, macroeconomic data, or other market variables.
+  Training loss is only a basic overfitting diagnostic.
+  Results are sensitive to the data period, hyperparameters, seed, software and hardware.
+  Stock prices are affected by information that cannot be known when making a prediction.
 
 ## Reflection and next steps
 
 Possible improvements include:
 
-- additional market features
-- different lookback windows
+  additional market features
+  different lookback windows
 
 
 ## Disclaimer
 
-This project is for educational purposes only. It does not constitute investment advice.
+This project is for educational purposes only. It does not have investment advice.
